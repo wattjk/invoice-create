@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<head>
+<link rel="stylesheet" href="styles.css">
+<script src="myScript.js"></script>
+</head>
+
+<body onload="loadElements()">
+
+
+<p></p>
+<ul>
+  <li class="noBorder"><img src="logo.jpg" alt="logo"></li>
+  <li class="noBorder"><h2>Two Watts Services</h2> 
+			<br>Unit 9 45 Stopford Crescent
+			<br>Fadden, ACT, 2904
+			<br>
+			<br>
+			<br>0456557823
+			<br>wattchristl@gmail.com
+			<br>ABN: 43 862 711 384
+  </li>
+  <li class="noBorder" align="right"><h2>Invoice</h2></li>
+</ul>
+
+<br>
+
+<ul>
+  <li class="noBorder"><span class="bolden">Bill to:</span>
+		       <br>Ally Biziak 
+		       <br>61 Hawker St
+		       <br>Torrens, ACT, 2607
+		       <br>
+  </li>
+  <li class="noBorder" align="right"><span class="bolden">Invoice #: </span><span id="invNum"></span>
+                                    <br><span class="bolden">Date: </span><span id="invDate"></span>
+                                    <br><span class="bolden">Due Date: </span><span id="invDue"></span>
+</li>
+</ul>
+
+
+<hr>
+
+<table id="invRows">
+  <tr>
+	<th>Description</th>
+	<th>Quantity</th>
+	<th>Unit Price</th>
+	<th>Amount</th>
+  </tr>
+
+<div id="autoRows">
+</div>
+
+</table>
+<table class="table2">
+  <tr>
+	<td class="noBorderCell"></td>
+	<td class="noBorderCell"></td>
+	<td class="totals">Total:</td>
+	<td class="totals" id="totalAmt">$225.00</td>
+  </tr>
+  <tr>
+	<td class="noBorderCell"></td>
+	<td class="noBorderCell"></td>
+	<td class="totals">Paid:</td>
+	<td class="totals" id="paid">-$225.00</td>
+  </tr>
+  <tr>
+	<td class="noBorderCell"></td>
+	<td class="noBorderCell"></td>
+	<td class="totals">Balance Due:</td>
+	<td class="totals" id="balDue">$0.00</td>
+  </tr>
+</table>
+
+
+
+
+</body>

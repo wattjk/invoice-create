@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<head>
+<link rel="stylesheet" href="styles.css">
+<script src="myScript.js"></script>
+</head>
+
+<body onload="loadElements()">
+
+
+<p></p>
+<ul>
+  <li class="noBorder"><img src="logo.jpg" alt="logo"></li>
+  <li class="noBorder"><h2>Two Name Services</h2> 
+			<br>Unit 9 45 Stopford Crescent
+			<br>Fadden, ACT, 2904
+			<br>
+			<br>
+			<br>04123412324
+			<br>email@gmail.com
+			<br>ABN: 123456789012
+  </li>
+  <li class="noBorder" align="right"><h2>Document</h2></li>
+</ul>
+
+<br>
+
+<ul>
+  <li class="noBorder"><span class="bolden">Bill to:</span>
+		       <br>Name of Parent 
+		       <br>Address Line 1
+		       <br>Address Line 2
+		       <br>Address Line 3
+  </li>
+  <li class="noBorder" align="right"><span class="bolden">Invoice #: </span><span id="invNum"></span>
+                                    <br><span class="bolden">Date: </span><span id="invDate"></span>
+                                    <br><span class="bolden">Due Date: </span><span id="invDue"></span>
+</li>
+</ul>
+
+
+<hr>
+
+<table id="invRows">
+  <tr>
+	<th>Description</th>
+	<th>Quantity</th>
+	<th>Unit Price</th>
+	<th>Amount</th>
+  </tr>
+
+<div id="autoRows">
+</div>
+
+</table>
+<table class="table2">
+  <tr>
+	<td class="noBorderCell"></td>
+	<td class="noBorderCell"></td>
+	<td class="totals">Total:</td>
+	<td class="totals" id="totalAmt">$225.00</td>
+  </tr>
+  <tr>
+	<td class="noBorderCell"></td>
+	<td class="noBorderCell"></td>
+	<td class="totals">Paid:</td>
+	<td class="totals" id="paid">-$225.00</td>
+  </tr>
+  <tr>
+	<td class="noBorderCell"></td>
+	<td class="noBorderCell"></td>
+	<td class="totals">Balance Due:</td>
+	<td class="totals" id="balDue">$0.00</td>
+  </tr>
+</table>
+
+
+
+
+</body>
+
+
+<!-- script -->
+
+
+
+/* --- Input data for the Invoice to go here --- */
+const data = 
+{ 
+  invNum: "987654",
+  invDate: "14/06/2022",
+  invDue: "22/06/2022",
+  amtPaid: 225.00,
+  parent: "Mary Smith",
+  addr1: "address1",
+  addr2: "address2",
+  addr3: "address3",
+  detail: [
+		{
+		desc: "Tutoring - Student 1 name",
+		quant: 5,
+		unit: 45.00,
+		amount: ""
+		},
+		{
+		desc: "Tutoring - Student 2 name",
+		quant: 2,
+		unit: 65.00,
+		amount: ""
+		},
+		{
+		desc: "Tutoring - Student 3 name",
+		quant: 4,
+		unit: 55.00,
+		amount: ""
+		},
+		{
+		desc: "Tutoring - Student 4 name",
+		quant: 3,
+		unit: 45.00,
+		amount: ""
+		}	
+
+          ]
+ 
+
+};
+/* --- End of Input data for the Invoice --- */
+
+
+/* --- Coding of the html page is below --- */
+
+var invNum;
+var invDate;
+var invDue;
+
+
+invNum = data.invNum;
+invDate = data.invDate;
+invDue = data.invDue;
+/*
+getText("fetch_info.txt");
+
+async function getText(file) {
+  let myObject = await fetch(file);
+  let myText = await myObject.text();
+  document.getElementById("demo").innerHTML = myText;
+}
+*/
+
+
+
+
+function loadElements() {
+
+
+document.getElementById("invNum").innerHTML = invNum;
+document.getElementById("invDate").innerHTML = invDate;
+document.getElementById("invDue").innerHTML = invDue;
+
+var table = document.getElementById('invRows');
+var tr = [];
+var td = [];
+var text;
+var rowData;
+var total = 0;
+var totalText;
+var accumTotal = 0;
+
+for (var i = 0; i < data.detail.length; i++){
+    tr[i] = document.createElement('tr');   
+    rowData = data.detail[i];
+
+    for (var j = 1; j < 5; j++){
+        td[j] = document.createElement('td');   
+	if (j === 1)
+		{
+		text = document.createTextNode(rowData.desc);
+		}
+	if (j === 2)
+		{
+		text = document.createTextNode(rowData.quant);
+		}
+	if (j === 3)
+		{
+		text = document.createTextNode(new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(rowData.unit));
+		}
+	if (j === 4)
+		{
+		total = rowData.unit * rowData.quant;
+		text = document.createTextNode(new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(total));
+		}
+        td[j].appendChild(text);
+	tr[i].appendChild(td[j]);
+    }//end for j loop
+
+    accumTotal = total + accumTotal;           
+    table.appendChild(tr[i]);
+    total = 0;
+
+  }//end for i loop
+
+document.getElementById("totalAmt").innerHTML = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(accumTotal);
+
+if (data.amtPaid > 0)
+   document.getElementById("paid").innerHTML =  '-' + new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(data.amtPaid);
+else
+   document.getElementById("paid").innerHTML =  new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(data.amtPaid);
+
+var balDue = accumTotal - data.amtPaid;
+document.getElementById("balDue").innerHTML = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(balDue);
+
+
+}
+
+
+
+<!-- CSS -->
+
+
+body {
+  font-family: 'Trebuchet MS', sans-serif;  /*  Helvetica,  */
+}
+
+p, {
+  border: 2px solid rebeccapurple;
+  padding: .5em;
+}
+
+.block,
+li {
+  border: 2px solid blue;
+  padding: .5em;
+  font-family: Helvetica, sans-serif;
+}
+
+ul {
+  display: flex;
+  list-style: none;
+}
+
+.block {
+  display: block;
+}      
+
+.noBorder {
+  border: none;
+  padding: 3em;
+  width: 30%;
+
+}
+.bolden{
+font-weight: bold;
+}
+.noPadding {
+  padding: none;
+
+}
+   
+/* separating line */
+
+hr {
+    border: none;
+    border-top: 3px double #333;
+    color: #333;
+    overflow: visible;
+    text-align: center;
+    height: 5px;
+}
+
+hr:after {
+    background: #fff;
+    padding: 0 4px;
+    position: relative;
+    top: -13px;
+}
+
+img {
+    max-width: 220px;
+    max-height: 150px;
+}
+
+/* formatting of the table */
+
+table {
+	table-layout: fixed;
+  	width: 100%;
+  	border-collapse: collapse;
+  	border: 2px solid black;
+	border-bottom: none;
+        font-family: Arial, sans-serif;
+}
+
+th {
+  	background: lightgrey;
+        text-align: left;
+	padding: 3px;
+}
+
+th, td {
+  	border-collapse: collapse;
+  	border: 1px solid black;
+}
+
+td {
+  	padding: 1em;
+}
+
+.totals{
+        font-weight: bold;
+	border-left: none;
+	border-right: none;
+	border-bottom: 1px solid black;
+
+}
+
+.noBorderCell{
+	border-left: none;
+	border-right: none;
+	border-bottom: 1px solid white;
+}
+
+.table2{
+	border-top: none;
+	border-bottom: 2px solid black;
+
+}
+

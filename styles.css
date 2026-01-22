@@ -1,0 +1,108 @@
+body {
+  font-family: 'Trebuchet MS', sans-serif;  /*  Helvetica,  */
+}
+
+p, {
+  border: 2px solid rebeccapurple;
+  padding: .5em;
+}
+
+.block,
+li {
+  border: 2px solid blue;
+  padding: .5em;
+  font-family: Helvetica, sans-serif;
+}
+
+ul {
+  display: flex;
+  list-style: none;
+}
+
+.block {
+  display: block;
+}      
+
+.noBorder {
+  border: none;
+  padding: 3em;
+  width: 30%;
+
+}
+.bolden{
+font-weight: bold;
+}
+.noPadding {
+  padding: none;
+
+}
+   
+/* separating line */
+
+hr {
+    border: none;
+    border-top: 3px double #333;
+    color: #333;
+    overflow: visible;
+    text-align: center;
+    height: 5px;
+}
+
+hr:after {
+    background: #fff;
+    padding: 0 4px;
+    position: relative;
+    top: -13px;
+}
+
+img {
+    max-width: 220px;
+    max-height: 150px;
+}
+
+/* formatting of the table */
+
+table {
+	table-layout: fixed;
+  	width: 100%;
+  	border-collapse: collapse;
+  	border: 2px solid black;
+	border-bottom: none;
+        font-family: Arial, sans-serif;
+}
+
+th {
+  	background: lightgrey;
+        text-align: left;
+	padding: 3px;
+}
+
+th, td {
+  	border-collapse: collapse;
+  	border: 1px solid black;
+}
+
+td {
+  	padding: 1em;
+}
+
+.totals{
+        font-weight: bold;
+	border-left: none;
+	border-right: none;
+	border-bottom: 1px solid black;
+
+}
+
+.noBorderCell{
+	border-left: none;
+	border-right: none;
+	border-bottom: 1px solid white;
+}
+
+.table2{
+	border-top: none;
+	border-bottom: 2px solid black;
+
+}
+
