@@ -5,13 +5,13 @@ const data =
   invDate: "31/08/2022",
   invDue: "19/08/2022",
   amtPaid: 405.00,
-  parent: "Ally Biziak",
-  addr1: "61 Hawker St",
-  addr2: "Torrens, ACT 2607",
+  parent: "Beatrice Potter",
+  addr1: "2 Hedgehog Lane",
+  addr2: "Little Pond, UK SW1234",
   addr3: "",
   detail: [
 		{
-		desc: "Tutoring - Ollie",
+		desc: "Tutoring - Jemima Puddleduck",
 		quant: 9,
 		unit: 45.00,
 		amount: ""
